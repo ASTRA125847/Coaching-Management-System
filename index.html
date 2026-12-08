@@ -1,107 +1,112 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#171c32">
+<meta name="description" content="Coaching institute management system">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <title>Coaching Management System</title>
 <style>
-:root{
- --bg:#f4f6fb;--card:#fff;--text:#172033;--muted:#788399;
- --primary:#635bdb;--border:#e8eaf1;--green:#159b72;
- --red:#dc5555;--shadow:0 5px 22px rgba(24,35,70,.06)
-}
+:root{--bg:#f4f6fb;--card:#fff;--ink:#182036;--muted:#7c8498;--line:#e8eaf1;--primary:#6259d9;--nav:#171c32;--green:#148b68;--red:#d94d5a;--amber:#b7791f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Inter,Arial,sans-serif;color:var(--text)}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px Arial,sans-serif}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:250px;background:#171c32;color:white;padding:22px 14px;position:fixed;inset:0 auto 0 0;overflow:auto;z-index:5}
-.brand{font-size:20px;font-weight:800;padding:8px 12px 25px}
-.brand span{color:#a69fff}
-.nav-title{font-size:10px;color:#929ab2;padding:15px 12px 7px;letter-spacing:1.4px}
-.nav{width:100%;border:0;background:none;color:#bbc2d5;text-align:left;padding:12px;border-radius:9px;margin:2px 0;font-size:13px}
-.nav:hover,.nav.active{background:#353957;color:white}
-.main{margin-left:250px;width:calc(100% - 250px);padding:25px 30px}
-.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:12px}
-.topbar h1{font-size:23px;margin:0}
-.topbar p{color:var(--muted);font-size:12px;margin:6px 0 0}
-.session{padding:10px;border:1px solid var(--border);border-radius:9px;background:white}
+.app{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:245px;background:var(--nav);color:white;padding:20px 13px;overflow:auto;z-index:10}
+.brand{font-size:19px;font-weight:800;padding:8px 10px 24px}
+.brand span{color:#a9a2ff}
+.nav-label{font-size:10px;color:#8991aa;letter-spacing:1.3px;padding:15px 10px 7px}
+.nav{display:block;width:100%;text-align:left;border:0;background:transparent;color:#c3c9d8;padding:12px;border-radius:8px;margin:2px 0}
+.nav:hover,.nav.active{background:#343956;color:white}
+.main{margin-left:245px;padding:24px;max-width:1600px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.top h1{font-size:23px;margin:0 0 5px}
+.muted{color:var(--muted);font-size:12px}
 .page{display:none}.page.active{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
-.stat-label{font-size:12px;color:var(--muted)}
-.stat-value{font-size:26px;font-weight:800;margin-top:10px}
-.stat-icon{float:right;font-size:22px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}
-.section-head h2{font-size:16px;margin:0}
-.btn{border:0;background:var(--primary);color:white;padding:10px 15px;border-radius:8px;font-size:12px;font-weight:700}
-.btn.secondary{background:#eeedff;color:var(--primary)}
-.btn.danger{background:#fff0f0;color:var(--red)}
-.btn.green{background:#e5f8f1;color:var(--green)}
-.btn.small{padding:7px 10px}
-.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-input,select,textarea{background:white;border:1px solid var(--border);border-radius:8px;padding:11px;width:100%;color:var(--text);outline:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:17px;margin-bottom:15px;box-shadow:0 4px 18px #18203608}
+.stat-label{color:var(--muted);font-size:12px}
+.stat-value{font-size:25px;font-weight:800;margin-top:9px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:15px}
+.head h2{font-size:16px;margin:0}
+.btn{border:0;background:var(--primary);color:white;padding:10px 14px;border-radius:8px;font-weight:700;font-size:12px}
+.btn.light{background:#eeedff;color:var(--primary)}
+.btn.red{background:#fff0f1;color:var(--red)}
+.btn.green{background:#e5f7f0;color:var(--green)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}
+input,select,textarea{width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--primary)}
 .toolbar input{max-width:300px}
-.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.field label{font-size:11px;color:var(--muted);display:block;margin-bottom:6px}
-.field.full{grid-column:1/-1}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid var(--border);font-size:12px}
-th{color:var(--muted);font-weight:600;background:#fafbfe}
 .table-wrap{overflow:auto}
-.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:10px;background:#eeedff;color:var(--primary)}
-.badge.green{background:#e5f8f1;color:var(--green)}
-.badge.red{background:#fff0f0;color:var(--red)}
-.muted{color:var(--muted);font-size:12px}
-.empty{text-align:center;padding:30px;color:var(--muted)}
-.actions{display:flex;gap:6px}
-.modal-backdrop{display:none;position:fixed;inset:0;background:#10152b88;z-index:10;align-items:center;justify-content:center;padding:15px}
-.modal-backdrop.show{display:flex}
-.modal{background:white;width:min(600px,100%);max-height:90vh;overflow:auto;border-radius:15px;padding:22px}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:12px 10px;text-align:left;border-bottom:1px solid var(--line);font-size:12px}
+th{color:var(--muted);background:#fafbfe}
+.actions{display:flex;gap:5px}
+.actions .btn{padding:7px 9px}
+.badge{display:inline-block;border-radius:20px;padding:5px 9px;font-size:10px;background:#eeedff;color:var(--primary)}
+.badge.green{background:#e5f7f0;color:var(--green)}
+.badge.red{background:#fff0f1;color:var(--red)}
+.badge.amber{background:#fff5df;color:var(--amber)}
+.empty{text-align:center;padding:28px;color:var(--muted)}
+.modal-bg{display:none;position:fixed;inset:0;background:#11182dcc;z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{background:white;border-radius:14px;width:min(650px,100%);max-height:92vh;overflow:auto;padding:21px}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .modal-head h2{font-size:18px;margin:0}
-.close{border:0;background:#f1f2f7;border-radius:7px;padding:8px}
-.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:18px}
-.progress{height:7px;background:#eeeef5;border-radius:9px;overflow:hidden;margin-top:8px}
-.progress span{display:block;height:100%;background:var(--primary)}
-.footer{margin-top:35px;padding:24px;background:#171c32;color:white;border-radius:14px}
-.footer h3{margin:0 0 7px;font-size:17px}
-.footer p{color:#b5bdd1;font-size:12px;line-height:1.7}
-.socials{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
-.socials a{color:white;text-decoration:none;border:1px solid #414761;padding:9px 12px;border-radius:8px;font-size:12px}
-.socials a:hover{background:#635bdb;border-color:#635bdb}
-.toast{position:fixed;bottom:22px;right:22px;background:#171c32;color:white;padding:13px 18px;border-radius:9px;display:none;z-index:20;font-size:13px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field label{display:block;color:var(--muted);font-size:11px;margin-bottom:6px}
+.field.full{grid-column:1/-1}
+.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.footer{background:var(--nav);color:white;border-radius:13px;padding:22px;margin-top:25px}
+.footer p{color:#b9c0d2;font-size:12px;line-height:1.7}
+.socials{display:flex;flex-wrap:wrap;gap:8px}
+.socials a{color:white;text-decoration:none;border:1px solid #454b64;padding:9px 12px;border-radius:8px;font-size:12px}
+.socials a:hover{background:var(--primary)}
+.toast{position:fixed;right:20px;bottom:20px;background:var(--nav);color:white;padding:13px 17px;border-radius:9px;display:none;z-index:40}
 .mobile-menu{display:none}
+.progress{height:7px;background:#eeeef5;border-radius:10px;overflow:hidden;margin-top:8px}
+.progress span{display:block;height:100%;background:var(--primary)}
 @media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){
- .sidebar{transform:translateX(-100%);transition:.25s}
+ .sidebar{transform:translateX(-105%);transition:.2s}
  .sidebar.open{transform:translateX(0)}
- .main{margin-left:0;width:100%;padding:18px}
+ .main{margin:0;padding:15px}
  .mobile-menu{display:inline-block}
- .topbar h1{font-size:18px}
- .grid{grid-template-columns:repeat(2,1fr);gap:9px}
+ .top h1{font-size:19px}
+ .grid{gap:9px}
  .card{padding:13px}
- .stat-value{font-size:20px}
+ .stat-value{font-size:21px}
  .form-grid{grid-template-columns:1fr}
  .field.full{grid-column:auto}
+}
+@media print{
+ .sidebar,.top,.btn,.toolbar,.footer,.actions{display:none!important}
+ .main{margin:0;padding:0}
+ .page{display:none!important}
+ .page.active{display:block!important}
+ .card{box-shadow:none}
 }
 </style>
 </head>
 <body>
-<div class="layout">
+<div class="app">
 <aside class="sidebar" id="sidebar">
  <div class="brand">Coaching<span>Desk.</span></div>
- <div class="nav-title">MAIN MENU</div>
+ <div class="nav-label">OVERVIEW</div>
  <button class="nav active" data-page="dashboard">▦ Dashboard</button>
  <button class="nav" data-page="students">♙ Students</button>
- <button class="nav" data-page="fees">₹ Fee Management</button>
+ <button class="nav" data-page="fees">₹ Fee Plans</button>
  <button class="nav" data-page="payments">▤ Payments</button>
  <button class="nav" data-page="attendance">✓ Attendance</button>
  <button class="nav" data-page="academics">▣ Academic Records</button>
- <button class="nav" data-page="performance">↗ Performance Tracker</button>
- <div class="nav-title">MANAGEMENT</div>
+ <button class="nav" data-page="performance">↗ Performance</button>
+ <div class="nav-label">MANAGEMENT</div>
  <button class="nav" data-page="expenses">₹ Expenses</button>
  <button class="nav" data-page="reports">▤ Reports</button>
  <button class="nav" data-page="backup">⇧ Backup & Restore</button>
@@ -109,144 +114,144 @@ th{color:var(--muted);font-weight:600;background:#fafbfe}
 </aside>
 
 <main class="main">
- <header class="topbar">
-  <div>
-   <button class="btn secondary mobile-menu" onclick="toggleSidebar()">☰</button>
-   <h1 id="pageTitle">Dashboard</h1>
-   <p>Welcome to your coaching management workspace.</p>
-  </div>
-  <select class="session" id="session" onchange="refresh()">
+<header class="top">
+ <div>
+  <button class="btn light mobile-menu" onclick="toggleSidebar()">☰</button>
+  <h1 id="pageTitle">Dashboard</h1>
+  <div class="muted">Manage your coaching institute in one place.</div>
+ </div>
+ <div style="display:flex;gap:8px;align-items:center">
+  <select id="session" style="width:auto" onchange="refresh()">
    <option>2026-27</option><option>2027-28</option><option>2025-26</option>
   </select>
- </header>
+  <button class="btn" id="installBtn" hidden onclick="installApp()">Install App</button>
+ </div>
+</header>
 
- <section class="page active" id="dashboard">
-  <div class="grid">
-   <div class="card"><span class="stat-icon">♙</span><div class="stat-label">Total Students</div><div class="stat-value" id="statStudents">0</div></div>
-   <div class="card"><span class="stat-icon">₹</span><div class="stat-label">Total Collection</div><div class="stat-value" id="statCollection">₹0</div></div>
-   <div class="card"><span class="stat-icon">◷</span><div class="stat-label">Pending Fees</div><div class="stat-value" id="statPending">₹0</div></div>
-   <div class="card"><span class="stat-icon">✓</span><div class="stat-label">Today's Present</div><div class="stat-value" id="statPresent">0</div></div>
+<section class="page active" id="dashboard">
+ <div class="grid">
+  <div class="card"><div class="stat-label">Total Students</div><div class="stat-value" id="sStudents">0</div></div>
+  <div class="card"><div class="stat-label">Fee Collection</div><div class="stat-value" id="sCollection">₹0</div></div>
+  <div class="card"><div class="stat-label">Pending Fees</div><div class="stat-value" id="sPending">₹0</div></div>
+  <div class="card"><div class="stat-label">Present Today</div><div class="stat-value" id="sPresent">0</div></div>
+ </div>
+ <div class="card">
+  <div class="head"><h2>Recent Students</h2><button class="btn light" onclick="showPage('students')">View All</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Student ID</th><th>Class</th><th>Phone</th></tr></thead><tbody id="recentRows"></tbody></table></div>
+ </div>
+ <div class="card">
+  <div class="head"><h2>Quick Actions</h2></div>
+  <div class="toolbar">
+   <button class="btn" onclick="openForm('students')">+ Add Student</button>
+   <button class="btn light" onclick="openForm('fees')">+ Add Fee Plan</button>
+   <button class="btn light" onclick="openForm('payments')">+ Add Payment</button>
+   <button class="btn light" onclick="showPage('attendance')">Attendance</button>
   </div>
-  <div class="card">
-   <div class="section-head"><h2>Recent Students</h2><button class="btn small" onclick="showPage('students')">View Students</button></div>
-   <div class="table-wrap"><table><thead><tr><th>Name</th><th>Class</th><th>Phone</th><th>Session</th></tr></thead><tbody id="recentStudents"></tbody></table></div>
-  </div>
-  <div class="card">
-   <div class="section-head"><h2>Quick Actions</h2></div>
-   <div class="toolbar">
-    <button class="btn" onclick="openForm('students')">+ Add Student</button>
-    <button class="btn secondary" onclick="openForm('payments')">+ Add Payment</button>
-    <button class="btn secondary" onclick="showPage('attendance')">Mark Attendance</button>
-    <button class="btn secondary" onclick="showPage('backup')">Create Backup</button>
-   </div>
-  </div>
- </section>
+ </div>
+</section>
 
- <section class="page" id="students">
-  <div class="card">
-   <div class="section-head"><h2>Student Directory</h2><button class="btn" onclick="openForm('students')">+ Add Student</button></div>
-   <div class="toolbar"><input id="studentSearch" placeholder="Search name, phone or class..." oninput="renderStudents()"></div>
-   <div class="table-wrap"><table><thead><tr><th>Name</th><th>Student ID</th><th>Class</th><th>Phone</th><th>Session</th><th>Actions</th></tr></thead><tbody id="studentRows"></tbody></table></div>
-  </div>
- </section>
+<section class="page" id="students">
+ <div class="card">
+  <div class="head"><h2>Student Management</h2><button class="btn" onclick="openForm('students')">+ Add Student</button></div>
+  <div class="toolbar"><input id="studentSearch" placeholder="Search student..." oninput="renderStudents()"></div>
+  <div class="table-wrap"><table><thead><tr><th>Name</th><th>Student ID</th><th>Class</th><th>Phone</th><th>Parent</th><th>Actions</th></tr></thead><tbody id="studentRows"></tbody></table></div>
+ </div>
+</section>
 
- <section class="page" id="fees">
-  <div class="card">
-   <div class="section-head"><h2>Fee Plans</h2><button class="btn" onclick="openForm('fees')">+ Create Fee Plan</button></div>
-   <div class="table-wrap"><table><thead><tr><th>Student</th><th>Fee Type</th><th>Total Fee</th><th>Paid</th><th>Pending</th></tr></thead><tbody id="feeRows"></tbody></table></div>
-  </div>
- </section>
+<section class="page" id="fees">
+ <div class="card">
+  <div class="head"><h2>Fee Plans</h2><button class="btn" onclick="openForm('fees')">+ Add Fee Plan</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Student</th><th>Plan</th><th>Amount</th><th>Due Date</th><th>Status</th><th>Actions</th></tr></thead><tbody id="feeRows"></tbody></table></div>
+ </div>
+</section>
 
- <section class="page" id="payments">
-  <div class="card">
-   <div class="section-head"><h2>Payment History</h2><button class="btn" onclick="openForm('payments')">+ Add Payment</button></div>
-   <div class="table-wrap"><table><thead><tr><th>Student</th><th>Amount</th><th>Date</th><th>Mode</th><th>Note</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
-  </div>
- </section>
+<section class="page" id="payments">
+ <div class="card">
+  <div class="head"><h2>Payment Records</h2><button class="btn" onclick="openForm('payments')">+ Add Payment</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Student</th><th>Fee Plan</th><th>Amount</th><th>Date</th><th>Mode</th><th>Actions</th></tr></thead><tbody id="paymentRows"></tbody></table></div>
+ </div>
+</section>
 
- <section class="page" id="attendance">
-  <div class="card">
-   <div class="section-head"><h2>Daily Attendance</h2><button class="btn" onclick="saveAttendance()">Save Attendance</button></div>
-   <div class="toolbar"><input type="date" id="attendanceDate" onchange="renderAttendance()"></div>
-   <div class="table-wrap"><table><thead><tr><th>Student</th><th>Class</th><th>Attendance</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
-  </div>
- </section>
+<section class="page" id="attendance">
+ <div class="card">
+  <div class="head"><h2>Daily Attendance</h2><button class="btn" onclick="saveAttendance()">Save Attendance</button></div>
+  <div class="toolbar"><input type="date" id="attendanceDate" onchange="renderAttendance()"></div>
+  <div class="table-wrap"><table><thead><tr><th>Student</th><th>Class</th><th>Status</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+ </div>
+</section>
 
- <section class="page" id="academics">
-  <div class="card">
-   <div class="section-head"><h2>Academic Records</h2><button class="btn" onclick="openForm('academics')">+ Add Marks</button></div>
-   <div class="table-wrap"><table><thead><tr><th>Student</th><th>Exam</th><th>Subject</th><th>Marks</th><th>Percentage</th></tr></thead><tbody id="academicRows"></tbody></table></div>
-  </div>
- </section>
+<section class="page" id="academics">
+ <div class="card">
+  <div class="head"><h2>Academic Records</h2><button class="btn" onclick="openForm('academics')">+ Add Marks</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Student</th><th>Exam</th><th>Subject</th><th>Marks</th><th>Percentage</th><th>Actions</th></tr></thead><tbody id="academicRows"></tbody></table></div>
+ </div>
+</section>
 
- <section class="page" id="performance">
-  <div class="card">
-   <div class="section-head"><h2>Student Performance</h2></div>
-   <p class="muted">Academic progress calculated from saved exam records.</p>
-   <div id="performanceRows"></div>
-  </div>
- </section>
+<section class="page" id="performance">
+ <div class="card"><div class="head"><h2>Student Performance Tracker</h2></div><div id="performanceRows"></div></div>
+</section>
 
- <section class="page" id="expenses">
-  <div class="card">
-   <div class="section-head"><h2>Institute Expenses</h2><button class="btn" onclick="openForm('expenses')">+ Add Expense</button></div>
-   <div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Amount</th><th>Date</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
-  </div>
- </section>
+<section class="page" id="expenses">
+ <div class="card">
+  <div class="head"><h2>Expenses</h2><button class="btn" onclick="openForm('expenses')">+ Add Expense</button></div>
+  <div class="table-wrap"><table><thead><tr><th>Title</th><th>Category</th><th>Amount</th><th>Date</th><th>Actions</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+ </div>
+</section>
 
- <section class="page" id="reports">
-  <div class="card">
-   <div class="section-head"><h2>Reports</h2><button class="btn" onclick="window.print()">Print Report</button></div>
-   <div id="reportContent"></div>
-  </div>
- </section>
+<section class="page" id="reports">
+ <div class="card">
+  <div class="head"><h2>Reports</h2><button class="btn" onclick="window.print()">Print</button></div>
+  <div id="reportContent"></div>
+ </div>
+</section>
 
- <section class="page" id="backup">
-  <div class="card">
-   <h2>Backup & Restore</h2>
-   <p class="muted">Download your records as a JSON file. Keep the file safe so you can restore your data later.</p>
-   <div class="toolbar">
-    <button class="btn" onclick="downloadBackup()">Download Full Backup</button>
-    <button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Restore Backup</button>
-    <input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restoreBackup(event)">
-   </div>
-   <p class="muted">Restoring a backup replaces the records currently stored in this application.</p>
+<section class="page" id="backup">
+ <div class="card">
+  <h2>Backup & Restore</h2>
+  <p class="muted">Download all application records as a JSON file. Restore a previous backup when needed.</p>
+  <div class="toolbar">
+   <button class="btn" onclick="downloadBackup()">Download Backup</button>
+   <button class="btn light" onclick="document.getElementById('restoreFile').click()">Restore Backup</button>
+   <input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)">
   </div>
- </section>
+  <p class="muted">Restoring replaces the records currently stored in this browser.</p>
+ </div>
+</section>
 
- <section class="page" id="settings">
-  <div class="card">
-   <h2>Institute Settings</h2>
-   <div class="form-grid">
-    <div class="field"><label>Institute Name</label><input id="instituteName" placeholder="Your Coaching Institute"></div>
-    <div class="field"><label>Contact Number</label><input id="institutePhone" placeholder="Contact number"></div>
-    <div class="field full"><label>Institute Address</label><textarea id="instituteAddress"></textarea></div>
-   </div>
-   <button class="btn" style="margin-top:15px" onclick="saveSettings()">Save Settings</button>
+<section class="page" id="settings">
+ <div class="card">
+  <h2>Institute Settings</h2>
+  <div class="form-grid">
+   <div class="field"><label>Institute Name</label><input id="instituteName"></div>
+   <div class="field"><label>Contact Number</label><input id="institutePhone"></div>
+   <div class="field full"><label>Address</label><textarea id="instituteAddress"></textarea></div>
   </div>
- </section>
+  <button class="btn" style="margin-top:14px" onclick="saveSettings()">Save Settings</button>
+ </div>
+</section>
 
- <footer class="footer">
-  <h3>Software crafted with care.</h3>
-  <p>Coaching Management System<br>
-  Designed & Developed by <strong>Aryan Kumar Mourya</strong>.<br>
-  Need a website or custom software for your business? Connect with the developer.</p>
-  <div class="socials">
-   <a href="https://portfolio-m-aryan.vercel.app" target="_blank" rel="noopener">↗ Portfolio</a>
-   <a href="https://github.com/m-aryan2006" target="_blank" rel="noopener">GitHub</a>
-   <a href="https://www.linkedin.com/in/aryankumarmourya/" target="_blank" rel="noopener">LinkedIn</a>
-   <a href="https://www.instagram.com/the__ark.0/" target="_blank" rel="noopener">Instagram</a>
-  </div>
- </footer>
+<footer class="footer">
+ <h3>Designed & Developed by Aryan Kumar Mourya</h3>
+ <p>Need a website or custom software for your business? Connect with the developer.</p>
+ <div class="socials">
+  <a href="https://portfolio-m-aryan.vercel.app" target="_blank" rel="noopener">Portfolio ↗</a>
+  <a href="https://github.com/m-aryan2006" target="_blank" rel="noopener">GitHub ↗</a>
+  <a href="https://www.linkedin.com/in/aryankumarmourya/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  <a href="https://www.instagram.com/the__ark.0/" target="_blank" rel="noopener">Instagram ↗</a>
+ </div>
+</footer>
 </main>
 </div>
 
-<div class="modal-backdrop" id="modal">
+<div class="modal-bg" id="modal">
  <div class="modal">
-  <div class="modal-head"><h2 id="modalTitle">Add Record</h2><button class="close" onclick="closeModal()">✕</button></div>
+  <div class="modal-head"><h2 id="modalTitle">Add Record</h2><button class="btn light" type="button" onclick="closeModal()">✕</button></div>
   <form id="recordForm" onsubmit="submitForm(event)">
    <div class="form-grid" id="formFields"></div>
-   <div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancel</button><button class="btn" type="submit">Save Record</button></div>
+   <div class="modal-actions">
+    <button type="button" class="btn light" onclick="closeModal()">Cancel</button>
+    <button type="submit" class="btn">Save Record</button>
+   </div>
   </form>
  </div>
 </div>
@@ -254,163 +259,161 @@ th{color:var(--muted);font-weight:600;background:#fafbfe}
 
 <script>
 const DB_NAME='coaching_management_db_v1';
+const DB_VERSION=2;
 const STORE='records';
-let db,editingId=null,currentType=null,attendanceCache={};
-
+let db=null,formType='',editId=null,deferredInstall=null;
 const $=id=>document.getElementById(id);
-const session=()=> $('session').value;
+const currentSession=()=>$('session').value;
 const today=()=>new Date().toLocaleDateString('en-CA');
-const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2);
-
-function toast(msg){
- const t=$('toast');t.textContent=msg;t.style.display='block';
- setTimeout(()=>t.style.display='none',2600);
-}
+const money=n=>'₹'+Number(n||0).toLocaleString('en-IN');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2500)}
 function toggleSidebar(){$('sidebar').classList.toggle('open')}
 
 function openDB(){
  return new Promise((resolve,reject)=>{
-  const req=indexedDB.open(DB_NAME,2);
+  const req=indexedDB.open(DB_NAME,DB_VERSION);
   req.onupgradeneeded=()=>{
-   const database=req.result;
-   if(!database.objectStoreNames.contains(STORE)){
-    database.createObjectStore(STORE,{keyPath:'id'});
-   }
+   const d=req.result;
+   if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'});
   };
   req.onsuccess=()=>resolve(req.result);
   req.onerror=()=>reject(req.error);
  });
 }
-function allRecords(){
+function transaction(mode,work){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(STORE,mode),store=tx.objectStore(STORE);
+  let result;
+  try{result=work(store)}catch(e){reject(e);return}
+  tx.oncomplete=()=>resolve(result);
+  tx.onerror=()=>reject(tx.error);
+  tx.onabort=()=>reject(tx.error||new Error('Transaction aborted'));
+ });
+}
+function getAll(){
  return new Promise((resolve,reject)=>{
   const req=db.transaction(STORE,'readonly').objectStore(STORE).getAll();
   req.onsuccess=()=>resolve(req.result);
   req.onerror=()=>reject(req.error);
  });
 }
-function putRecord(record){
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,'readwrite');
-  tx.objectStore(STORE).put(record);
-  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
- });
+async function list(type){
+ return (await getAll()).filter(x=>x.type===type&&x.session===currentSession());
 }
-function deleteRecord(id){
- return new Promise((resolve,reject)=>{
-  const tx=db.transaction(STORE,'readwrite');
-  tx.objectStore(STORE).delete(id);
-  tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
- });
+async function saveRecord(record){return transaction('readwrite',s=>s.put(record))}
+async function deleteRecord(id){return transaction('readwrite',s=>s.delete(id))}
+async function getRecord(id){return (await getAll()).find(x=>x.id===id)}
+async function studentOptions(){
+ const students=await list('students');
+ return students.map(s=>({value:s.id,label:s.name+' ('+s.className+')'}));
 }
-async function records(type){
- return (await allRecords()).filter(r=>r.type===type&&r.session===session());
-}
-async function studentName(id){
- const s=(await records('students')).find(x=>x.id===id);
- return s?s.name:'Unknown student';
-}
-function esc(v){
- return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function statusBadge(status){
+ const cls=status==='Clear'?'green':status==='Partially Paid'?'amber':'red';
+ return `<span class="badge ${cls}">${esc(status)}</span>`;
 }
 function showPage(name){
  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
  $(name).classList.add('active');
- document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));
- $('pageTitle').textContent=name.replace(/^\w/,c=>c.toUpperCase()).replace(/([A-Z])/g,' $1').trim();
+ document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ $('pageTitle').textContent=name.charAt(0).toUpperCase()+name.slice(1);
  $('sidebar').classList.remove('open');
  renderPage(name);
 }
 document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-
-async function renderPage(name){
- if(name==='dashboard')await renderDashboard();
- if(name==='students')await renderStudents();
- if(name==='fees')await renderFees();
- if(name==='payments')await renderPayments();
- if(name==='attendance')await renderAttendance();
- if(name==='academics')await renderAcademics();
- if(name==='performance')await renderPerformance();
- if(name==='expenses')await renderExpenses();
- if(name==='reports')await renderReports();
+async function refresh(){const page=document.querySelector('.page.active').id;await renderPage(page)}
+async function renderPage(p){
+ const f={
+ dashboard:renderDashboard,students:renderStudents,fees:renderFees,
+ payments:renderPayments,attendance:renderAttendance,academics:renderAcademics,
+ performance:renderPerformance,expenses:renderExpenses,reports:renderReports
+ };
+ if(f[p])await f[p]();
 }
-async function refresh(){await renderPage(document.querySelector('.page.active').id)}
 
 async function renderDashboard(){
- const [s,p,f,a]=await Promise.all([records('students'),records('payments'),records('fees'),records('attendance')]);
- $('statStudents').textContent=s.length;
- $('statCollection').textContent=money(p.reduce((n,x)=>n+Number(x.amount),0));
- $('statPending').textContent=money(f.reduce((n,x)=>n+Math.max(0,Number(x.amount)-p.filter(y=>y.studentId===x.studentId).reduce((z,y)=>z+Number(y.amount),0)),0));
- $('statPresent').textContent=a.filter(x=>x.date===today()&&x.status==='Present').length;
- $('recentStudents').innerHTML=s.slice(-5).reverse().map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.className)}</td><td>${esc(x.phone)}</td><td>${esc(x.session)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No students added yet.</td></tr>';
+ const [s,p,f,a]=await Promise.all([list('students'),list('payments'),list('fees'),list('attendance')]);
+ $('sStudents').textContent=s.length;
+ $('sCollection').textContent=money(p.reduce((n,x)=>n+Number(x.amount),0));
+ $('sPending').textContent=money(f.filter(x=>x.status!=='Clear').reduce((n,x)=>n+Math.max(0,Number(x.amount)-paidForFee(x.id,p)),0));
+ $('sPresent').textContent=a.filter(x=>x.date===today()&&x.status==='Present').length;
+ $('recentRows').innerHTML=s.slice(-5).reverse().map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.studentCode)}</td><td>${esc(x.className)}</td><td>${esc(x.phone)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No students added yet.</td></tr>';
 }
 async function renderStudents(){
- const s=await records('students'),q=($('studentSearch').value||'').toLowerCase();
- $('studentRows').innerHTML=s.filter(x=>[x.name,x.phone,x.className,x.studentCode].join(' ').toLowerCase().includes(q)).map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.studentCode)}</td><td>${esc(x.className)}</td><td>${esc(x.phone)}</td><td>${esc(x.session)}</td><td><div class="actions"><button class="btn small secondary" onclick="editRecord('${x.id}')">Edit</button><button class="btn small danger" onclick="removeRecord('${x.id}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No students found.</td></tr>';
+ const s=await list('students'),q=($('studentSearch').value||'').toLowerCase();
+ $('studentRows').innerHTML=s.filter(x=>[x.name,x.studentCode,x.className,x.phone,x.parent].join(' ').toLowerCase().includes(q)).map(x=>`
+ <tr><td>${esc(x.name)}</td><td>${esc(x.studentCode)}</td><td>${esc(x.className)}</td><td>${esc(x.phone)}</td><td>${esc(x.parent)}</td>
+ <td><div class="actions"><button class="btn light" onclick="editRecord('${x.id}')">Edit</button><button class="btn red" onclick="removeRecord('${x.id}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No students found.</td></tr>';
 }
+function paidForFee(feeId,payments){return payments.filter(p=>p.feeId===feeId).reduce((n,p)=>n+Number(p.amount),0)}
 async function renderFees(){
- const [f,p,s]=await Promise.all([records('fees'),records('payments'),records('students')]);
+ const [f,s,p]=await Promise.all([list('fees'),list('students'),list('payments')]);
  $('feeRows').innerHTML=f.map(x=>{
-  const paid=p.filter(y=>y.studentId===x.studentId).reduce((n,y)=>n+Number(y.amount),0);
-  return `<tr><td>${esc(s.find(z=>z.id===x.studentId)?.name||'Unknown')}</td><td>${esc(x.feeType)}</td><td>${money(x.amount)}</td><td>${money(paid)}</td><td>${money(Math.max(0,x.amount-paid))}</td></tr>`;
- }).join('')||'<tr><td colspan="5" class="empty">No fee plans.</td></tr>';
+  const paid=paidForFee(x.id,p);
+  const computed=paid>=Number(x.amount)?'Clear':paid>0?'Partially Paid':x.status;
+  return `<tr><td>${esc(s.find(z=>z.id===x.studentId)?.name||'Unknown')}</td><td>${esc(x.plan)}</td><td>${money(x.amount)}</td><td>${esc(x.dueDate)}</td><td>${statusBadge(computed)}</td><td><div class="actions"><button class="btn light" onclick="editRecord('${x.id}')">Edit</button><button class="btn red" onclick="removeRecord('${x.id}')">Delete</button></div></td></tr>`;
+ }).join('')||'<tr><td colspan="6" class="empty">No fee plans created.</td></tr>';
 }
 async function renderPayments(){
- const [p,s]=await Promise.all([records('payments'),records('students')]);
- $('paymentRows').innerHTML=p.slice().reverse().map(x=>`<tr><td>${esc(s.find(z=>z.id===x.studentId)?.name||'Unknown')}</td><td>${money(x.amount)}</td><td>${esc(x.date)}</td><td>${esc(x.mode)}</td><td>${esc(x.note)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No payments recorded.</td></tr>';
+ const [p,s,f]=await Promise.all([list('payments'),list('students'),list('fees')]);
+ $('paymentRows').innerHTML=p.slice().reverse().map(x=>`<tr><td>${esc(s.find(z=>z.id===x.studentId)?.name||'Unknown')}</td><td>${esc(f.find(z=>z.id===x.feeId)?.plan||'—')}</td><td>${money(x.amount)}</td><td>${esc(x.date)}</td><td>${esc(x.mode)}</td><td><div class="actions"><button class="btn light" onclick="editRecord('${x.id}')">Edit</button><button class="btn red" onclick="removeRecord('${x.id}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No payments recorded.</td></tr>';
 }
 async function renderAttendance(){
- const s=await records('students'),date=$('attendanceDate').value||today(),saved=await records('attendance');
+ const [s,a]=await Promise.all([list('students'),list('attendance')]);
+ const date=$('attendanceDate').value||today();
  $('attendanceRows').innerHTML=s.map(x=>{
-  const old=saved.find(a=>a.studentId===x.id&&a.date===date);
-  return `<tr><td>${esc(x.name)}</td><td>${esc(x.className)}</td><td><select data-student="${x.id}" class="attendance-choice"><option ${old?.status==='Present'?'selected':''}>Present</option><option ${old?.status==='Absent'?'selected':''}>Absent</option><option ${old?.status==='Leave'?'selected':''}>Leave</option></select></td></tr>`;
- }).join('')||'<tr><td colspan="3" class="empty">Add students to mark attendance.</td></tr>';
+  const old=a.find(y=>y.studentId===x.id&&y.date===date);
+  return `<tr><td>${esc(x.name)}</td><td>${esc(x.className)}</td><td><select data-student="${x.id}"><option ${old?.status==='Present'?'selected':''}>Present</option><option ${old?.status==='Absent'?'selected':''}>Absent</option><option ${old?.status==='Leave'?'selected':''}>Leave</option></select></td></tr>`;
+ }).join('')||'<tr><td colspan="3" class="empty">Add students first.</td></tr>';
 }
 async function saveAttendance(){
- const date=$('attendanceDate').value||today();
- for(const el of document.querySelectorAll('.attendance-choice')){
-  const studentId=el.dataset.student;
-  const old=(await records('attendance')).find(x=>x.studentId===studentId&&x.date===date);
-  await putRecord({id:old?.id||uid(),type:'attendance',session:session(),studentId,date,status:el.value});
+ const date=$('attendanceDate').value||today(),existing=await list('attendance');
+ const rows=[...document.querySelectorAll('#attendanceRows select[data-student]')];
+ for(const el of rows){
+  const old=existing.find(a=>a.studentId===el.dataset.student&&a.date===date);
+  await saveRecord({id:old?.id||uid(),type:'attendance',session:currentSession(),studentId:el.dataset.student,date,status:el.value});
  }
  toast('Attendance saved');await renderAttendance();await renderDashboard();
 }
 async function renderAcademics(){
- const [a,s]=await Promise.all([records('academics'),records('students')]);
- $('academicRows').innerHTML=a.map(x=>`<tr><td>${esc(s.find(z=>z.id===x.studentId)?.name||'Unknown')}</td><td>${esc(x.exam)}</td><td>${esc(x.subject)}</td><td>${x.marks}/${x.total}</td><td>${(x.marks/x.total*100).toFixed(1)}%</td></tr>`).join('')||'<tr><td colspan="5" class="empty">No academic records.</td></tr>';
+ const [a,s]=await Promise.all([list('academics'),list('students')]);
+ $('academicRows').innerHTML=a.map(x=>`<tr><td>${esc(s.find(z=>z.id===x.studentId)?.name||'Unknown')}</td><td>${esc(x.exam)}</td><td>${esc(x.subject)}</td><td>${x.marks}/${x.total}</td><td>${(100*x.marks/x.total).toFixed(1)}%</td><td><div class="actions"><button class="btn light" onclick="editRecord('${x.id}')">Edit</button><button class="btn red" onclick="removeRecord('${x.id}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No academic records.</td></tr>';
 }
 async function renderPerformance(){
- const [a,s]=await Promise.all([records('academics'),records('students')]);
+ const [a,s]=await Promise.all([list('academics'),list('students')]);
  $('performanceRows').innerHTML=s.map(st=>{
-  const data=a.filter(x=>x.studentId===st.id);
-  const percent=data.length?data.reduce((n,x)=>n+x.marks/x.total*100,0)/data.length:0;
-  return `<div style="padding:14px 0;border-bottom:1px solid var(--border)"><strong>${esc(st.name)}</strong><span style="float:right">${data.length?percent.toFixed(1)+'%':'No marks'}</span><div class="progress"><span style="width:${Math.min(100,percent)}%"></span></div><p class="muted">${data.length} assessment records</p></div>`;
- }).join('')||'<p class="empty">No students found.</p>';
+  const rows=a.filter(x=>x.studentId===st.id);
+  const avg=rows.length?rows.reduce((n,x)=>n+(100*x.marks/x.total),0)/rows.length:0;
+  return `<div style="padding:13px 0;border-bottom:1px solid var(--line)"><strong>${esc(st.name)}</strong><span style="float:right">${rows.length?avg.toFixed(1)+'%':'No marks'}</span><div class="progress"><span style="width:${Math.min(100,avg)}%"></span></div><div class="muted">${rows.length} assessment(s)</div></div>`;
+ }).join('')||'<div class="empty">No students in this session.</div>';
 }
 async function renderExpenses(){
- const e=await records('expenses');
- $('expenseRows').innerHTML=e.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${money(x.amount)}</td><td>${esc(x.date)}</td></tr>`).join('')||'<tr><td colspan="4" class="empty">No expenses recorded.</td></tr>';
+ const e=await list('expenses');
+ $('expenseRows').innerHTML=e.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${money(x.amount)}</td><td>${esc(x.date)}</td><td><div class="actions"><button class="btn light" onclick="editRecord('${x.id}')">Edit</button><button class="btn red" onclick="removeRecord('${x.id}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No expenses recorded.</td></tr>';
 }
 async function renderReports(){
- const [s,p,f,e,a]=await Promise.all([records('students'),records('payments'),records('fees'),records('expenses'),records('attendance')]);
- $('reportContent').innerHTML=`<div class="grid"><div><p class="muted">Students</p><h2>${s.length}</h2></div><div><p class="muted">Collected</p><h2>${money(p.reduce((n,x)=>n+Number(x.amount),0))}</h2></div><div><p class="muted">Expenses</p><h2>${money(e.reduce((n,x)=>n+Number(x.amount),0))}</h2></div><div><p class="muted">Attendance entries</p><h2>${a.length}</h2></div></div>`;
+ const [s,p,f,e,a]=await Promise.all([list('students'),list('payments'),list('fees'),list('expenses'),list('attendance')]);
+ $('reportContent').innerHTML=`<div class="grid"><div><div class="muted">Students</div><h2>${s.length}</h2></div><div><div class="muted">Collected</div><h2>${money(p.reduce((n,x)=>n+x.amount,0))}</h2></div><div><div class="muted">Fee Plans</div><h2>${f.length}</h2></div><div><div class="muted">Expenses</div><h2>${money(e.reduce((n,x)=>n+x.amount,0))}</h2></div></div><p class="muted">Attendance records: ${a.length}</p>`;
 }
 
-const fields={
+const schemas={
  students:[
   ['name','Student Name','text'],['studentCode','Student ID','text'],
-  ['className','Class','text'],['phone','Student Phone','tel'],
-  ['parent','Parent/Guardian Name','text'],['parentPhone','Parent Phone','tel'],
-  ['school','School Name','text'],['address','Address','text']
+  ['className','Class / Grade','text'],['phone','Student Phone','tel'],
+  ['parent','Parent / Guardian','text'],['parentPhone','Parent Phone','tel'],
+  ['school','School Name','text'],['address','Address','textarea']
  ],
  fees:[
-  ['studentId','Student','student'],['feeType','Fee Type','select','Monthly,Annual'],
-  ['amount','Total Fee','number'],['startDate','Start Date','date']
+  ['studentId','Student','student'],['plan','Fee Plan','select','Monthly,Annual'],
+  ['amount','Total Fee','number'],['dueDate','Due Date','date'],
+  ['status','Initial Status','select','Pending,Clear']
  ],
  payments:[
-  ['studentId','Student','student'],['amount','Payment Amount','number'],
-  ['date','Payment Date','date'],['mode','Payment Mode','select','Cash,UPI,Bank Transfer,Cheque,Other'],
-  ['note','Payment Note','text']
+  ['studentId','Student','student'],['feeId','Fee Plan','fee'],
+  ['amount','Payment Amount','number'],['date','Payment Date','date'],
+  ['mode','Payment Mode','select','Cash,UPI,Bank Transfer,Cheque,Other'],
+  ['note','Note','text']
  ],
  academics:[
   ['studentId','Student','student'],['exam','Exam Name','text'],
@@ -423,20 +426,26 @@ const fields={
  ]
 };
 async function openForm(type,record=null){
- currentType=type;editingId=record?.id||null;
+ formType=type;editId=record?.id||null;
  $('modalTitle').textContent=(record?'Edit ':'Add ')+type.slice(0,-1);
- const list=fields[type],students=await records('students');
- $('formFields').innerHTML='';
- for(const [key,label,kind,opts] of list){
-  let input='';
+ const fields=schemas[type];$('formFields').innerHTML='';
+ const students=await list('students'),fees=await list('fees');
+ for(const [key,label,kind,opts] of fields){
+  let control='';
+  const value=record?.[key]??(key==='date'||key==='dueDate'?today():'');
   if(kind==='student'){
-   input=`<select name="${key}" required>${students.map(s=>`<option value="${s.id}" ${record?.[key]===s.id?'selected':''}>${esc(s.name)} - ${esc(s.className)}</option>`).join('')}</select>`;
+   control=`<select name="${key}" required>${students.map(s=>`<option value="${s.id}" ${value===s.id?'selected':''}>${esc(s.name)} - ${esc(s.className)}</option>`).join('')}</select>`;
+  }else if(kind==='fee'){
+   const relevant=fees.filter(f=>!record||f.studentId===record.studentId);
+   control=`<select name="${key}"><option value="">No linked fee plan</option>${relevant.map(f=>`<option value="${f.id}" ${value===f.id?'selected':''}>${esc(f.plan)} - ${money(f.amount)}</option>`).join('')}</select>`;
   }else if(kind==='select'){
-   input=`<select name="${key}">${opts.split(',').map(v=>`<option ${record?.[key]===v?'selected':''}>${v}</option>`).join('')}</select>`;
+   control=`<select name="${key}">${opts.split(',').map(v=>`<option ${value===v?'selected':''}>${v}</option>`).join('')}</select>`;
+  }else if(kind==='textarea'){
+   control=`<textarea name="${key}">${esc(value)}</textarea>`;
   }else{
-   input=`<input name="${key}" type="${kind}" value="${esc(record?.[key]??(key==='date'||key==='startDate'?today():''))}" ${kind==='number'?'min="0" step="0.01"':''} required>`;
+   control=`<input name="${key}" type="${kind}" value="${esc(value)}" ${kind==='number'?'min="0" step="0.01"':''} required>`;
   }
-  $('formFields').insertAdjacentHTML('beforeend',`<div class="field"><label>${label}</label>${input}</div>`);
+  $('formFields').insertAdjacentHTML('beforeend',`<div class="field ${kind==='textarea'?'full':''}"><label>${label}</label>${control}</div>`);
  }
  $('modal').classList.add('show');
 }
@@ -444,24 +453,35 @@ function closeModal(){$('modal').classList.remove('show')}
 async function submitForm(event){
  event.preventDefault();
  const data=Object.fromEntries(new FormData($('recordForm')).entries());
- for(const k of ['amount','marks','total'])if(k in data)data[k]=Number(data[k]);
- if(currentType==='academics'&&(!data.total||data.marks>data.total)){toast('Please check marks and maximum marks');return}
- if(currentType==='students'&&!data.studentCode)data.studentCode='STU-'+Date.now().toString().slice(-6);
- const old=editingId?(await allRecords()).find(x=>x.id===editingId):null;
- await putRecord({...old,...data,id:editingId||uid(),type:currentType,session:session()});
- closeModal();toast('Record saved successfully');await renderPage(currentType);await renderDashboard();
+ for(const key of ['amount','marks','total'])if(key in data)data[key]=Number(data[key]);
+ if(formType==='academics'&&(!data.total||data.marks>data.total)){toast('Check obtained and maximum marks');return}
+ if(formType==='students'&&!data.studentCode)data.studentCode='STU-'+Date.now().toString().slice(-6);
+ if(formType==='payments'&&data.feeId){
+  const fee=await getRecord(data.feeId);
+  if(fee&&fee.studentId!==data.studentId){toast('Select a fee plan for this student');return}
+ }
+ const old=editId?await getRecord(editId):null;
+ await saveRecord({...old,...data,id:editId||uid(),type:formType,session:currentSession()});
+ const page=formType;closeModal();toast('Record saved successfully');
+ await renderPage(page);await renderDashboard();
 }
-async function editRecord(id){
- const r=(await allRecords()).find(x=>x.id===id);
- if(r)openForm(r.type,r);
-}
+async function editRecord(id){const r=await getRecord(id);if(r)await openForm(r.type,r)}
 async function removeRecord(id){
- if(!confirm('Delete this record?'))return;
- await deleteRecord(id);toast('Record deleted');await refresh();await renderDashboard();
+ const r=await getRecord(id);if(!r)return;
+ if(r.type==='students'){
+  if(!confirm('Delete this student and all their linked fee, payment, attendance and academic records?'))return;
+  const all=await getAll();
+  const linked=all.filter(x=>x.studentId===id);
+  await transaction('readwrite',store=>{store.delete(id);linked.forEach(x=>store.delete(x.id))});
+ }else{
+  if(!confirm('Are you sure you want to delete this record?'))return;
+  await deleteRecord(id);
+ }
+ toast('Record deleted');await refresh();await renderDashboard();
 }
+
 async function downloadBackup(){
- const data=await allRecords();
- const payload={app:'Coaching Management System',version:2,createdAt:new Date().toISOString(),records:data,settings:JSON.parse(localStorage.getItem('cms_settings')||'{}')};
+ const payload={app:'Coaching Management System',version:2,createdAt:new Date().toISOString(),records:await getAll(),settings:JSON.parse(localStorage.getItem('cms_settings')||'{}')};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
  const url=URL.createObjectURL(blob),a=document.createElement('a');
  a.href=url;a.download='coaching-backup-'+today()+'.json';a.click();
@@ -470,18 +490,13 @@ async function downloadBackup(){
 async function restoreBackup(event){
  const file=event.target.files[0];if(!file)return;
  try{
-  const parsed=JSON.parse(await file.text());
-  if(!parsed||!Array.isArray(parsed.records)||!parsed.records.every(x=>x.id&&x.type&&x.session))throw new Error('Invalid backup');
-  if(!confirm('This will replace your current records. Continue?'))return;
-  await new Promise((resolve,reject)=>{
-   const tx=db.transaction(STORE,'readwrite'),store=tx.objectStore(STORE);
-   store.clear();
-   parsed.records.forEach(r=>store.put(r));
-   tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);
-  });
-  if(parsed.settings)localStorage.setItem('cms_settings',JSON.stringify(parsed.settings));
-  toast('Backup restored successfully');await refresh();await renderDashboard();
- }catch(e){console.error(e);toast('Invalid or unreadable backup file')}
+  const data=JSON.parse(await file.text());
+  if(!Array.isArray(data.records)||!data.records.every(r=>r.id&&r.type&&r.session))throw Error('Invalid backup');
+  if(!confirm('This will replace all records in this browser. Continue?'))return;
+  await transaction('readwrite',store=>{store.clear();data.records.forEach(r=>store.put(r))});
+  if(data.settings)localStorage.setItem('cms_settings',JSON.stringify(data.settings));
+  loadSettings();toast('Backup restored');await refresh();await renderDashboard();
+ }catch(e){console.error(e);toast('Invalid backup file')}
  event.target.value='';
 }
 function saveSettings(){
@@ -490,19 +505,26 @@ function saveSettings(){
 }
 function loadSettings(){
  const s=JSON.parse(localStorage.getItem('cms_settings')||'{}');
- $('instituteName').value=s.name||'';
- $('institutePhone').value=s.phone||'';
- $('instituteAddress').value=s.address||'';
+ $('instituteName').value=s.name||'';$('institutePhone').value=s.phone||'';$('instituteAddress').value=s.address||'';
+}
+window.addEventListener('beforeinstallprompt',event=>{
+ event.preventDefault();deferredInstall=event;$('installBtn').hidden=false;
+});
+async function installApp(){
+ if(!deferredInstall){toast('Use your browser menu and choose Install app or Add to Home Screen');return}
+ deferredInstall.prompt();
+ await deferredInstall.userChoice;
+ deferredInstall=null;$('installBtn').hidden=true;
+}
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
 }
 async function init(){
  try{
   db=await openDB();
-  $('attendanceDate').value=today();
-  loadSettings();
+  $('attendanceDate').value=today();loadSettings();
   await renderDashboard();
- }catch(e){
-  console.error(e);alert('Database could not be opened. Please use an updated browser with IndexedDB enabled.');
- }
+ }catch(e){console.error(e);alert('Could not open local database. Use an updated browser.')}
 }
 init();
 </script>
