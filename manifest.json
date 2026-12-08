@@ -1,0 +1,21 @@
+
+{
+  "id": "./",
+  "name": "Coaching Management System",
+  "short_name": "CoachingDesk",
+  "description": "Manage students, fees, attendance and academic records.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6fb",
+  "theme_color": "#171c32",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
